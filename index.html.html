@@ -1,0 +1,560 @@
+
+<h2 class="sr-only">داشبورد شخصی سینا بافتی — ردیاب روزانه با تحلیل هوشمند</h2>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.db{font-family:'Vazirmatn',var(--font-sans),sans-serif;direction:rtl;padding:16px 0}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}
+.av-wrap{position:relative;cursor:pointer}
+.av{width:42px;height:42px;border-radius:50%;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:var(--color-text-info);overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.av-edit{position:absolute;bottom:-2px;right:-2px;width:16px;height:16px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--color-text-secondary)}
+.bn{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.bt{font-size:11px;color:var(--color-text-tertiary)}
+.tbr{display:flex;align-items:center;gap:8px}
+.lu{font-size:11px;color:var(--color-text-tertiary);display:flex;align-items:center;gap:5px}
+.ldot{width:6px;height:6px;border-radius:50%;background:#639922;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.tabs{display:flex;gap:2px;background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:3px;margin-bottom:20px;overflow-x:auto}
+.tab{flex:1;min-width:70px;padding:7px 10px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;cursor:pointer;text-align:center;color:var(--color-text-secondary);transition:all .2s;border:none;background:none;font-family:inherit;white-space:nowrap}
+.tab.on{background:var(--color-background-primary);color:var(--color-text-primary);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tc{display:none}.tc.on{display:block}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.kcard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px 14px}
+.klbl{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.kval{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.kval.amber{color:#BA7517}.kval.teal{color:#1D9E75}.kval.purple{color:#534AB7}.kval.coral{color:#D85A30}.kval.green{color:#3B6D11}.kval.orange{color:#BA7517}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ct{font-size:12px;font-weight:500;color:var(--color-text-secondary)}
+.cbadge{font-size:10px;padding:2px 8px;border-radius:20px}
+.cba{background:#FAEEDA;color:#854F0B}.cbt{background:#E1F5EE;color:#0F6E56}.cbg{background:#EAF3DE;color:#3B6D11}.cbp{background:#EEEDFE;color:#534AB7}.cbc{background:#FAECE7;color:#993C1D}
+.tscore{display:flex;align-items:center;gap:16px}
+.snum{font-size:50px;font-weight:500;line-height:1;color:var(--color-text-primary)}
+.slbl{font-size:10px;color:var(--color-text-tertiary);margin-top:3px;text-align:center}
+.sbars{flex:1;display:flex;flex-direction:column;gap:6px}
+.sbr{display:flex;align-items:center;gap:8px}
+.sbl{font-size:10px;color:var(--color-text-tertiary);width:62px;text-align:right;flex-shrink:0}
+.sbtr{flex:1;height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.sbf{height:100%;border-radius:3px;transition:width .8s}
+.sbv{font-size:10px;font-weight:500;width:18px;text-align:left;flex-shrink:0}
+.hg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.hc{aspect-ratio:1;border-radius:3px;cursor:default;transition:transform .1s}
+.hc:hover{transform:scale(1.2)}
+.hcy{background:#639922}.hcn{background:var(--color-background-secondary)}
+.hleg{display:flex;gap:10px;margin-top:8px;font-size:10px;color:var(--color-text-tertiary)}
+.hli{display:flex;align-items:center;gap:4px}
+.hld{width:7px;height:7px;border-radius:2px}
+.mr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.mr:last-child{border-bottom:none}
+.mn{font-size:11px;font-weight:500;width:72px;flex-shrink:0;color:var(--color-text-secondary)}
+.mbtr{flex:1;height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden}
+.mbf{height:100%;border-radius:3px;background:#1D9E75}
+.mv{font-size:10px;color:var(--color-text-secondary);width:50px;text-align:left;flex-shrink:0}
+.bi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.bi:last-child{border-bottom:none}
+.bic{width:28px;height:36px;border-radius:4px;background:var(--color-background-info);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.bin{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.bim{font-size:10px;color:var(--color-text-tertiary)}
+.bip{font-size:12px;font-weight:500;color:#534AB7;flex-shrink:0}
+.mi{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.mi:last-child{border-bottom:none}
+.mt{font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500;flex-shrink:0}
+.mtf{background:#FAECE7;color:#993C1D}.mts{background:#EEEDFE;color:#534AB7}
+.mname{font-size:12px;flex:1;color:var(--color-text-primary)}
+.mep{font-size:10px;color:var(--color-text-tertiary)}
+.bbw{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.bbn{font-size:10px;color:var(--color-text-secondary);width:100px;text-align:right;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bbtr{flex:1;height:14px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden}
+.bbf{height:100%;border-radius:4px;display:flex;align-items:center;padding-right:5px;font-size:9px;font-weight:500}
+.hkg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.hkc{aspect-ratio:1;border-radius:3px}
+.hky{background:#BA7517}.hkn{background:var(--color-background-secondary)}
+.pleg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pli{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--color-text-secondary)}
+.pld{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+.fr{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.fr:last-child{border-bottom:none}
+.fi{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.fl{font-size:11px;color:var(--color-text-secondary);flex:1}
+.fv{font-size:12px;font-weight:500;color:var(--color-text-primary);flex-shrink:0}
+.acard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px;margin-bottom:12px}
+.actabs{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.actab{padding:6px 14px;border-radius:var(--border-radius-md);font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid var(--color-border-secondary);background:none;font-family:inherit;color:var(--color-text-secondary);transition:all .2s}
+.actab.on{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.atext{font-size:13px;color:var(--color-text-primary);line-height:1.8;white-space:pre-wrap;min-height:80px}
+.aload{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-secondary)}
+.aspin{width:14px;height:14px;border-radius:50%;border:2px solid var(--color-border-secondary);border-top-color:#534AB7;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{background:var(--color-background-danger);border:0.5px solid var(--color-border-danger);border-radius:var(--border-radius-md);padding:10px 14px;font-size:12px;color:var(--color-text-danger);margin-bottom:12px;display:none}
+.wcard{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:14px 16px;margin-bottom:12px;font-size:13px;color:var(--color-text-primary);line-height:1.8;font-style:italic;text-align:center;border-right:3px solid #BA7517;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0}
+.wauth{font-size:10px;color:var(--color-text-tertiary);margin-top:6px;font-style:normal}
+.photo-input{display:none}
+.waste-chart-wrap{margin-bottom:12px}
+@media(max-width:580px){.g2{grid-template-columns:1fr}.tscore{flex-direction:column}.kgrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+
+<div class="db">
+<div class="topbar">
+  <div class="brand">
+    <div class="av-wrap" onclick="document.getElementById('photoIn').click()" title="تغییر عکس پروفایل">
+      <div class="av" id="avDiv">س</div>
+      <div class="av-edit"><i class="ti ti-camera" style="font-size:9px" aria-hidden="true"></i></div>
+    </div>
+    <input type="file" id="photoIn" class="photo-input" accept="image/*" onchange="changePhoto(this)">
+    <div>
+      <div class="bn">سینا بافتی</div>
+      <div class="bt">HEAD OF MARKETING · MADIRAN</div>
+    </div>
+  </div>
+  <div class="tbr">
+    <div class="lu"><div class="ldot"></div><span id="lu">در حال بارگذاری...</span></div>
+    <button onclick="load()" style="font-family:inherit" title="بروزرسانی"><i class="ti ti-refresh" style="font-size:15px" aria-hidden="true"></i></button>
+  </div>
+</div>
+
+<div class="wcard" id="wcard">
+  «تو در مسیر ساختن نسخه بهتری از خودتی — هر روز یه قدم کافیه»
+  <div class="wauth">🛤 در مسیر</div>
+</div>
+
+<div class="err" id="err"></div>
+
+<div class="tabs">
+  <button class="tab on" onclick="tab('ov')">📊 کلی</button>
+  <button class="tab" onclick="tab('bk')">📚 مطالعه</button>
+  <button class="tab" onclick="tab('md')">🎬 رسانه</button>
+  <button class="tab" onclick="tab('sk')">🪞 خودشناسی</button>
+  <button class="tab" onclick="tab('an')">🤖 تحلیل</button>
+</div>
+
+<div id="t-ov" class="tc on">
+  <div class="kgrid" id="kg0"></div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><div class="ct">امتیازهای روز آخر</div><span class="cbadge cba" id="td">—</span></div>
+      <div class="tscore">
+        <div style="text-align:center;flex-shrink:0">
+          <div class="snum" id="bs">—</div>
+          <div class="slbl">از ۱۰</div>
+        </div>
+        <div class="sbars" id="sbars"><div style="color:var(--color-text-tertiary);font-size:12px">در حال بارگذاری...</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">روند ۱۴ روز اخیر</div><span class="cbadge cbt">برآیند</span></div>
+      <div style="position:relative;height:85px"><canvas id="tc" role="img" aria-label="نمودار روند برآیند ۱۴ روز">نمودار روند برآیند روزانه</canvas></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><div class="ct">عادت مطالعه — ۲۸ روز</div><span class="cbadge cbg" id="rp">—٪</span></div>
+      <div class="hg" id="hg"></div>
+      <div class="hleg">
+        <div class="hli"><div class="hld" style="background:#639922"></div>مطالعه کردم</div>
+        <div class="hli"><div class="hld" style="background:var(--color-background-secondary)"></div>نکردم</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">وقت تلف‌شده ماهانه (دقیقه)</div></div>
+      <div style="position:relative;height:85px"><canvas id="wasteCh" role="img" aria-label="نمودار وقت تلف شده ماهانه">وقت تلف شده ماهانه</canvas></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="ch"><div class="ct">مطالعه ماهانه (دقیقه)</div></div>
+    <div id="mc"></div>
+  </div>
+</div>
+
+<div id="t-bk" class="tc">
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><div class="ct">همه کتاب‌های خوانده شده</div></div>
+      <div id="bl" style="max-height:360px;overflow-y:auto"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">مدت درگیری با هر کتاب (روز)</div></div>
+      <div id="btl"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="ch"><div class="ct">تاریخچه مطالعه روزانه — همه روزها (دقیقه)</div></div>
+    <div style="position:relative;height:120px"><canvas id="rc" role="img" aria-label="تاریخچه کامل مطالعه روزانه">مطالعه روزانه شامل روزهای صفر</canvas></div>
+  </div>
+</div>
+
+<div id="t-md" class="tc">
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><div class="ct">فیلم و سریال — همه موارد</div></div>
+      <div id="ml" style="max-height:360px;overflow-y:auto"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">ژانرهای مورد علاقه</div></div>
+      <div style="position:relative;height:180px"><canvas id="gc" role="img" aria-label="نمودار دونات ژانرها">توزیع ژانرها</canvas></div>
+      <div class="pleg" id="gl"></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><div class="ct">مدت تماشای سریال‌ها (روز)</div></div>
+      <div id="stl"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">تعداد فیلم و سریال در ماه</div></div>
+      <div style="position:relative;height:120px"><canvas id="mediaMo" role="img" aria-label="تعداد فیلم و سریال در هر ماه">تعداد رسانه ماهانه</canvas></div>
+    </div>
+  </div>
+</div>
+
+<div id="t-sk" class="tc">
+  <div class="kgrid" id="kg1"></div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><div class="ct">فیلدهای خودشناسی امروز</div></div>
+      <div id="skToday"></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">بهترین روزهای هفته (میانگین برآیند)</div></div>
+      <div style="position:relative;height:130px"><canvas id="wc" role="img" aria-label="میانگین برآیند بر اساس روز هفته">بهترین و بدترین روزهای هفته</canvas></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card">
+      <div class="ch"><div class="ct">تقویم قلیون — ۳۰ روز</div><span class="cbadge cbc" id="hp">—٪</span></div>
+      <div class="hkg" id="hkg"></div>
+      <div class="hleg">
+        <div class="hli"><div class="hld" style="background:#BA7517"></div>قلیون</div>
+        <div class="hli"><div class="hld" style="background:var(--color-background-secondary)"></div>بدون قلیون</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ct">قلیون در مقابل برآیند</div></div>
+      <div style="position:relative;height:130px"><canvas id="hsc" role="img" aria-label="مقایسه برآیند روزهای با و بدون قلیون">قلیون و برآیند روز</canvas></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="ch"><div class="ct">راهنمای فیلدهای جدید</div></div>
+    <div class="fr"><div class="fi" style="background:#E6F1FB">🤝</div><div class="fl">انرژی اجتماعی (ستون V)</div><div class="fv" id="sk_social">—</div></div>
+    <div class="fr"><div class="fi" style="background:#FAECE7">⚡</div><div class="fl">trigger منفی (ستون X)</div><div class="fv" id="sk_trigger">—</div></div>
+    <div class="fr"><div class="fi" style="background:#EAF3DE">💚</div><div class="fl">کار برای خودم (ستون Y)</div><div class="fv" id="sk_self">—</div></div>
+    <div class="fr"><div class="fi" style="background:#EEEDFE">😴</div><div class="fl">کیفیت خواب (ستون Z)</div><div class="fv" id="sk_sleep">—</div></div>
+    <div class="fr"><div class="fi" style="background:#FAEEDA">🙏</div><div class="fl">لحظه قدردانی (ستون AA)</div><div class="fv" id="sk_grateful">—</div></div>
+  </div>
+</div>
+
+<div id="t-an" class="tc">
+  <div class="acard">
+    <div class="actabs">
+      <button class="actab on" onclick="setAP('week')">این هفته</button>
+      <button class="actab" onclick="setAP('month')">این ماه</button>
+      <button class="actab" onclick="setAP('3month')">۳ ماه اخیر</button>
+      <button class="actab" onclick="setAP('6month')">۶ ماه اخیر</button>
+    </div>
+    <button onclick="runAnalysis()" style="margin-bottom:14px;font-family:inherit;padding:8px 18px;border-radius:var(--border-radius-md);background:var(--color-background-info);color:var(--color-text-info);border:0.5px solid var(--color-border-info);font-size:12px;font-weight:500;cursor:pointer">
+      <i class="ti ti-brain" style="font-size:13px;vertical-align:-2px;margin-left:5px" aria-hidden="true"></i>
+      دریافت تحلیل هوشمند
+    </button>
+    <div id="aout"><div style="font-size:12px;color:var(--color-text-tertiary)">بازه زمانی را انتخاب کنید و دکمه تحلیل را بزنید.</div></div>
+  </div>
+  <div class="acard">
+    <div class="ch"><div class="ct">جمله امروز به خودت</div></div>
+    <div style="font-size:14px;color:var(--color-text-primary);line-height:1.8;font-style:italic" id="todayQuote">—</div>
+    <div style="font-size:10px;color:var(--color-text-tertiary);margin-top:6px" id="todayEvent">—</div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const AS='https://script.google.com/macros/s/AKfycbw4MfQfbSx34iVigoScr6RLl0lIUHOa6ng-5GCIKCv7aHJYtHg1eqy1Q_7zDoTxeGCA/exec';
+let CHS={},RAW=[],AP='week';
+
+function tab(n){
+  document.querySelectorAll('.tab').forEach((t,i)=>{const ns=['ov','bk','md','sk','an'];t.classList.toggle('on',ns[i]===n)});
+  document.querySelectorAll('.tc').forEach(c=>c.classList.remove('on'));
+  document.getElementById('t-'+n).classList.add('on');
+}
+
+function setAP(p){AP=p;document.querySelectorAll('.actab').forEach(t=>t.classList.remove('on'));event.target.classList.add('on')}
+
+function changePhoto(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const av=document.getElementById('avDiv');
+    av.innerHTML=`<img src="${e.target.result}" alt="عکس پروفایل">`;
+    localStorage.setItem('av_img',e.target.result);
+  };
+  r.readAsDataURL(f);
+}
+
+function loadPhoto(){
+  const img=localStorage.getItem('av_img');
+  if(img){const av=document.getElementById('avDiv');av.innerHTML=`<img src="${img}" alt="عکس پروفایل">`;}
+}
+
+const sc=v=>v>=8?'#3B6D11':v>=6?'#1D9E75':v>=4?'#BA7517':'#D85A30';
+const bc=v=>v>=8?'#639922':v>=6?'#1D9E75':v>=4?'#BA7517':'#D85A30';
+
+function mkCh(id,type,labels,datasets,extra={}){
+  if(CHS[id]){CHS[id].destroy();CHS[id]=null}
+  const el=document.getElementById(id);if(!el)return;
+  CHS[id]=new Chart(el,{type,data:{labels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},...extra}});
+}
+
+function fetchData(){
+  return new Promise((res,rej)=>{
+    const cb='cb_'+Date.now();
+    const s=document.createElement('script');
+    const t=setTimeout(()=>{delete window[cb];s.remove();rej(new Error('timeout'))},12000);
+    window[cb]=(d)=>{clearTimeout(t);delete window[cb];s.remove();Array.isArray(d)&&d.length>2?res(d):rej(new Error('داده خالی'));};
+    s.src=AS+'?callback='+cb;
+    s.onerror=()=>{clearTimeout(t);delete window[cb];rej(new Error('خطای شبکه'));};
+    document.head.appendChild(s);
+  });
+}
+
+function parse(rows){
+  const sm={},data=[];
+  for(const r of rows){
+    if(!r[0]||!String(r[0]).match(/\d{4}\/\d{2}\/\d{2}/))continue;
+    const d=String(r[0]);
+    if(r.length<=10&&!isNaN(+r[1])&&+r[1]>0&&+r[1]<=10&&String(r[1]).length<4){
+      sm[d]={mind:+r[1]||0,relation:+r[2]||0,selfAccept:+r[3]||0,energy:+r[4]||0,motivation:+r[5]||0,body:+r[6]||0,score:+r[7]||0};
+    }else if(r.length>10){
+      data.push({
+        date:d,day:String(r[1]||''),waste:+r[3]||0,
+        read:String(r[4])==='بله',book:String(r[5]||''),pages:+r[6]||0,readMin:+r[7]||0,
+        film:String(r[8]||''),filmGenre:String(r[9]||''),
+        series:String(r[10]||''),seriesGenre:String(r[11]||''),seriesEp:String(r[12]||''),
+        hookah:String(r[13])==='بله',
+        mind:+r[14]||0,relation:+r[15]||0,selfAccept:+r[16]||0,
+        energy:+r[17]||0,motivation:+r[18]||0,body:+r[19]||0,score:+r[20]||0,
+        quote:String(r[21]||''),event:String(r[22]||''),
+        socialEnergy:String(r[21]||''),socialQuality:+r[22]||0,
+        trigger:String(r[23]||''),selfCare:String(r[24]||''),
+        sleepQuality:+r[25]||0,grateful:String(r[26]||''),
+        selfNote:String(r[27]||''),mainEvent:String(r[28]||'')
+      });
+    }
+  }
+  data.forEach(d=>{if(sm[d.date]&&!d.score)Object.assign(d,sm[d.date])});
+  return data.filter(d=>d.score>0||d.read||d.pages>0||d.readMin>0||d.waste>0);
+}
+
+function render(data){
+  const s=[...data].sort((a,b)=>b.date.localeCompare(a.date));
+  const tod=s.find(r=>r.score>0)||s[0]||{};
+  const l14=s.filter(r=>r.score>0).slice(0,14).reverse();
+  const l28=s.slice(0,28).reverse();
+  const l30=s.slice(0,30).reverse();
+  const mo=tod.date?tod.date.slice(0,7):'';
+  const tm=s.filter(r=>r.date&&r.date.startsWith(mo));
+
+  document.getElementById('td').textContent=tod.date||'—';
+
+  const snum=document.getElementById('bs');
+  snum.textContent=tod.score?tod.score.toFixed(1):'—';
+  snum.style.color=sc(tod.score||0);
+
+  const sbarsEl=document.getElementById('sbars');
+  if(tod.mind){
+    sbarsEl.innerHTML=[['🧠 ذهن',tod.mind],['💞 رابطه',tod.relation],['🪞 خودپذیری',tod.selfAccept],['⚡ انرژی',tod.energy],['🚀 انگیزه',tod.motivation],['💪 بدن',tod.body]].map(([l,v])=>`
+      <div class="sbr"><div class="sbl">${l}</div><div class="sbtr"><div class="sbf" style="width:${(v||0)*10}%;background:${bc(v)}"></div></div><div class="sbv" style="color:${sc(v)}">${v||0}</div></div>`).join('');
+  }else{sbarsEl.innerHTML='<div style="font-size:11px;color:var(--color-text-tertiary)">امتیاز روز آخر ثبت نشده</div>';}
+
+  let st=0;for(const r of s){if(r.read)st++;else break;}
+  const wt=tm.reduce((a,r)=>a+r.waste,0);
+  document.getElementById('kg0').innerHTML=`
+    <div class="kcard"><div class="klbl">برآیند آخرین روز ثبت‌شده</div><div class="kval amber">${tod.score?tod.score.toFixed(1):'—'}</div></div>
+    <div class="kcard"><div class="klbl">روزهای مطالعه (ماه)</div><div class="kval teal">${tm.filter(r=>r.read).length}</div></div>
+    <div class="kcard"><div class="klbl">صفحات (ماه)</div><div class="kval purple">${tm.reduce((a,r)=>a+r.pages,0)}</div></div>
+    <div class="kcard"><div class="klbl">وقت تلف ماهانه</div><div class="kval coral">${wt} دق</div></div>
+    <div class="kcard"><div class="klbl">streak مطالعه</div><div class="kval green">${st} روز</div></div>
+    <div class="kcard"><div class="klbl">قلیون این ماه</div><div class="kval orange">${tm.filter(r=>r.hookah).length}</div></div>`;
+
+  mkCh('tc','bar',l14.map(r=>r.date.slice(5)),
+    [{data:l14.map(r=>r.score),backgroundColor:l14.map(r=>bc(r.score)+'99'),borderRadius:3,barPercentage:.7}],
+    {scales:{x:{ticks:{color:'#888780',font:{size:9}},grid:{display:false}},y:{min:0,max:10,ticks:{color:'#888780',font:{size:9}},grid:{color:'rgba(136,135,128,.15)'}}}});
+
+  const rp=Math.round(l28.filter(r=>r.read).length/Math.max(l28.length,1)*100);
+  document.getElementById('rp').textContent=rp+'٪';
+  document.getElementById('hg').innerHTML=l28.map(r=>`<div class="hc ${r.read?'hcy':'hcn'}" title="${r.date}: ${r.read?'مطالعه':'نخوندم'}"></div>`).join('');
+
+  const ms={},mw={};
+  data.forEach(r=>{const m=r.date.slice(0,7);ms[m]=(ms[m]||0)+r.readMin;mw[m]=(mw[m]||0)+r.waste;});
+  const mk=Object.keys(ms).sort().slice(-8);
+  const mmax=Math.max(...mk.map(k=>ms[k]),1);
+  const mn={'01':'فروردین','02':'اردیبهشت','03':'خرداد','04':'تیر','05':'مرداد','06':'شهریور','07':'مهر','08':'آبان','09':'آذر','10':'دی','11':'بهمن','12':'اسفند'};
+  document.getElementById('mc').innerHTML=mk.map(k=>{const[y,m]=k.split('/');return`<div class="mr"><div class="mn">${(mn[m]||m)+' '+y.slice(2)}</div><div class="mbtr"><div class="mbf" style="width:${Math.max(Math.round(ms[k]/mmax*100),2)}%"></div></div><div class="mv">${ms[k]} دق</div></div>`;}).join('');
+
+  mkCh('wasteCh','bar',mk.map(k=>{const[y,m]=k.split('/');return(mn[m]||m)+' '+y.slice(2);}),
+    [{data:mk.map(k=>mw[k]||0),backgroundColor:'#D85A3066',borderColor:'#D85A30',borderWidth:1,borderRadius:3,barPercentage:.7}],
+    {scales:{x:{ticks:{color:'#888780',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#888780',font:{size:9}},grid:{color:'rgba(136,135,128,.15)'}}}});
+
+  const bk={};
+  data.forEach(r=>{if(!r.book||r.book==='-'||r.book==='')return;if(!bk[r.book])bk[r.book]={pages:0,min:0,days:[]};bk[r.book].pages+=r.pages;bk[r.book].min+=r.readMin;bk[r.book].days.push(r.date);});
+  const ba=Object.entries(bk).map(([n,i])=>{const ds=i.days.sort();return{n,pages:i.pages,min:i.min,span:ds.length,start:ds[0]||'',end:ds[ds.length-1]||''};}).sort((a,b)=>b.end.localeCompare(a.end));
+  document.getElementById('bl').innerHTML=ba.length?ba.map(b=>`<div class="bi"><div class="bic" style="background:#EEEDFE">📗</div><div style="flex:1"><div class="bin">${b.n}</div><div class="bim">${Math.round(b.min)} دق · ${b.start.slice(5)} تا ${b.end.slice(5)}</div></div><div class="bip">${b.pages}ص</div></div>`).join(''):'<div style="font-size:12px;color:var(--color-text-tertiary)">کتابی ثبت نشده</div>';
+  const bmax=Math.max(...ba.map(b=>b.span),1);
+  const bc2=['#534AB7','#1D9E75','#BA7517','#3B6D11','#D85A30','#185FA5'];
+  document.getElementById('btl').innerHTML=ba.slice(0,8).map((b,i)=>`<div class="bbw"><div class="bbn">${b.n}</div><div class="bbtr"><div class="bbf" style="width:${Math.max(Math.round(b.span/bmax*100),5)}%;background:${bc2[i%6]};color:#fff">${b.span}روز</div></div></div>`).join('');
+
+  const allDates=[];
+  if(data.length>0){
+    const first=data.reduce((a,b)=>a.date<b.date?a:b).date;
+    const last=data.reduce((a,b)=>a.date>b.date?a:b).date;
+    const dateMap={};data.forEach(r=>dateMap[r.date]=r.readMin);
+    let cur=first;
+    while(cur<=last){
+      allDates.push({date:cur,min:dateMap[cur]||0});
+      const[y,m,d]=cur.split('/').map(Number);
+      const nd=new Date(y+1300,m-1,d+1);
+      cur=`${nd.getFullYear()-1300}/${String(nd.getMonth()+1).padStart(2,'0')}/${String(nd.getDate()).padStart(2,'0')}`;
+      if(allDates.length>400)break;
+    }
+  }
+  mkCh('rc','bar',allDates.map(r=>r.date.slice(5)),
+    [{data:allDates.map(r=>r.min),backgroundColor:allDates.map(r=>r.min>0?'#1D9E7599':'#D85A3022'),borderRadius:2,barPercentage:.8}],
+    {scales:{x:{ticks:{color:'#888780',font:{size:8},maxTicksLimit:12},grid:{display:false}},y:{ticks:{color:'#888780',font:{size:9}},grid:{color:'rgba(136,135,128,.15)'}}}});
+
+  const ml=[];const sm2=new Set();
+  [...s].forEach(r=>{
+    if(r.film&&r.film!=='-'&&r.film!==''&&!sm2.has('f_'+r.film)){sm2.add('f_'+r.film);ml.push({type:'film',name:r.film,genre:r.filmGenre,ep:'',date:r.date});}
+    if(r.series&&r.series!=='-'&&r.series!==''&&!sm2.has('s_'+r.series)){sm2.add('s_'+r.series);ml.push({type:'series',name:r.series,genre:r.seriesGenre,ep:r.seriesEp,date:r.date});}
+  });
+  document.getElementById('ml').innerHTML=ml.length?ml.map(m=>`<div class="mi"><span class="mt ${m.type==='film'?'mtf':'mts'}">${m.type==='film'?'فیلم':'سریال'}</span><div class="mname">${m.name}</div><div class="mep">${m.ep?'ق'+m.ep:m.genre||''}</div></div>`).join(''):'<div style="font-size:12px;color:var(--color-text-tertiary)">رسانه‌ای ثبت نشده</div>';
+
+  const gn={};
+  data.forEach(r=>{if(r.filmGenre&&r.filmGenre!=='-'&&r.filmGenre!=='')gn[r.filmGenre]=(gn[r.filmGenre]||0)+1;if(r.seriesGenre&&r.seriesGenre!=='-'&&r.seriesGenre!=='')gn[r.seriesGenre]=(gn[r.seriesGenre]||0)+1;});
+  const gk=Object.keys(gn).sort((a,b)=>gn[b]-gn[a]).slice(0,7);
+  const gc=['#534AB7','#1D9E75','#BA7517','#3B6D11','#D85A30','#185FA5','#993C1D'];
+  if(gk.length>0){
+    mkCh('gc','doughnut',gk,[{data:gk.map(k=>gn[k]),backgroundColor:gc,borderWidth:0,hoverOffset:4}],{cutout:'62%'});
+    document.getElementById('gl').innerHTML=gk.map((k,i)=>`<div class="pli"><div class="pld" style="background:${gc[i]}"></div>${k}(${gn[k]})</div>`).join('');
+  }
+
+  const sr={};
+  data.forEach(r=>{if(!r.series||r.series==='-'||r.series==='')return;if(!sr[r.series])sr[r.series]=[];sr[r.series].push(r.date);});
+  const sa=Object.entries(sr).map(([n,ds])=>({n,span:ds.length})).sort((a,b)=>b.span-a.span).slice(0,7);
+  const smax=Math.max(...sa.map(s=>s.span),1);
+  document.getElementById('stl').innerHTML=sa.map((s,i)=>`<div class="bbw"><div class="bbn">${s.n}</div><div class="bbtr"><div class="bbf" style="width:${Math.max(Math.round(s.span/smax*100),5)}%;background:${bc2[i%6]};color:#fff">${s.span}روز</div></div></div>`).join('');
+
+  const mmedia={};
+  data.forEach(r=>{const m=r.date.slice(0,7);if(!mmedia[m])mmedia[m]=0;if(r.film&&r.film!=='-'&&r.film!=='')mmedia[m]++;if(r.series&&r.series!=='-'&&r.series!=='')mmedia[m]++;});
+  const mmk=Object.keys(mmedia).sort().slice(-8);
+  mkCh('mediaMo','bar',mmk.map(k=>{const[y,m]=k.split('/');return(mn[m]||m)+' '+y.slice(2);}),
+    [{data:mmk.map(k=>mmedia[k]||0),backgroundColor:'#534AB799',borderRadius:3,barPercentage:.7}],
+    {scales:{x:{ticks:{color:'#888780',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#888780',font:{size:9}},grid:{color:'rgba(136,135,128,.15)'}}}});
+
+  const hp=Math.round(l30.filter(r=>r.hookah).length/Math.max(l30.length,1)*100);
+  document.getElementById('hp').textContent=hp+'٪';
+  document.getElementById('hkg').innerHTML=l30.map(r=>`<div class="hkc ${r.hookah?'hky':'hkn'}" title="${r.date}"></div>`).join('');
+
+  const hy=data.filter(r=>r.hookah&&r.score>0);const hn=data.filter(r=>!r.hookah&&r.score>0);
+  const ahy=hy.length?+(hy.reduce((s,r)=>s+r.score,0)/hy.length).toFixed(1):0;
+  const ahn=hn.length?+(hn.reduce((s,r)=>s+r.score,0)/hn.length).toFixed(1):0;
+  mkCh('hsc','bar',['با قلیون','بدون قلیون'],
+    [{data:[ahy,ahn],backgroundColor:['#BA751799','#1D9E7599'],borderRadius:6,barPercentage:.5}],
+    {scales:{y:{min:0,max:10,ticks:{color:'#888780',font:{size:9}}},x:{ticks:{color:'#888780',font:{size:10}},grid:{display:false}}}});
+
+  const wd={'شنبه':[],'یک شنبه':[],'دوشنبه':[],'سه شنبه':[],'چهارشنبه':[],'پنج شنبه':[],'جمعه':[]};
+  data.forEach(r=>{if(r.day&&wd[r.day]&&r.score>0)wd[r.day].push(r.score);});
+  const wk=Object.keys(wd);const wa=wk.map(k=>wd[k].length?+(wd[k].reduce((s,v)=>s+v,0)/wd[k].length).toFixed(1):0);
+  mkCh('wc','bar',wk,[{data:wa,backgroundColor:wa.map(v=>bc(v)+'99'),borderRadius:4,barPercentage:.7}],
+    {scales:{y:{min:0,max:10,ticks:{color:'#888780',font:{size:9}}},x:{ticks:{color:'#888780',font:{size:9}},grid:{display:false}}}});
+
+  const wdBest=wk[wa.indexOf(Math.max(...wa))];
+  const wdWorst=wk[wa.indexOf(Math.min(...wa.filter(v=>v>0)))];
+  document.getElementById('kg1').innerHTML=`
+    <div class="kcard"><div class="klbl">trigger منفی این ماه</div><div class="kval coral">${tm.filter(r=>r.trigger&&r.trigger!=='ندارم'&&r.trigger!=='').length}</div></div>
+    <div class="kcard"><div class="klbl">کار برای خودم (ماه)</div><div class="kval green">${tm.filter(r=>r.selfCare==='بله').length}</div></div>
+    <div class="kcard"><div class="klbl">بهترین روز هفته</div><div class="kval purple">${wdBest||'—'}</div></div>
+    <div class="kcard"><div class="klbl">بدترین روز هفته</div><div class="kval coral">${wdWorst||'—'}</div></div>`;
+
+  const todSK=s.find(r=>r.socialEnergy||r.trigger||r.sleepQuality||r.grateful)||{};
+  document.getElementById('sk_social').textContent=todSK.socialEnergy||'—';
+  document.getElementById('sk_trigger').textContent=todSK.trigger||'—';
+  document.getElementById('sk_self').textContent=todSK.selfCare||'—';
+  document.getElementById('sk_sleep').textContent=todSK.sleepQuality?todSK.sleepQuality+'/5':'—';
+  document.getElementById('sk_grateful').textContent=todSK.grateful?todSK.grateful.slice(0,30)+'...':'—';
+
+  const todQuote=s.find(r=>r.quote&&r.quote!=='');
+  document.getElementById('todayQuote').textContent=todQuote?'«'+todQuote.quote+'»':'—';
+  document.getElementById('todayEvent').textContent=todQuote?todQuote.event||'':'' ;
+
+  document.getElementById('lu').textContent='آخرین: '+new Date().toLocaleTimeString('fa-IR');
+}
+
+async function runAnalysis(){
+  if(!RAW.length){document.getElementById('aout').innerHTML='<div style="font-size:12px;color:var(--color-text-danger)">ابتدا داده‌ها را بارگذاری کنید</div>';return;}
+  const aout=document.getElementById('aout');
+  aout.innerHTML='<div class="aload"><div class="aspin"></div> در حال تحلیل با هوش مصنوعی...</div>';
+
+  const now=new Date();
+  const data=RAW.sort((a,b)=>a.date.localeCompare(b.date));
+  let filtered=[];
+  const today=data[data.length-1]?.date||'';
+  if(AP==='week') filtered=data.slice(-7);
+  else if(AP==='month') filtered=data.slice(-30);
+  else if(AP==='3month') filtered=data.slice(-90);
+  else filtered=data.slice(-180);
+
+  const summary=filtered.map(r=>`${r.date}|${r.score}|${r.read?'خواند':'نخواند'}|${r.waste}دق|${r.hookah?'قلیون':''}|${r.quote}|${r.event}`).join('\n');
+
+  const prompt=`داده‌های ردیاب روزانه سینا برای ${AP==='week'?'هفته':AP==='month'?'ماه':AP==='3month'?'۳ ماه':'۶ ماه'} اخیر:
+
+${summary}
+
+ستون‌ها: تاریخ|برآیند|مطالعه|وقت تلف|قلیون|جمله روزانه|رویداد روز
+
+لطفاً یک تحلیل دقیق و شخصی‌سازی‌شده به فارسی بده شامل:
+۱. خلاصه وضعیت کلی این بازه
+۲. الگوهای مثبت که باید ادامه بده
+۳. الگوهای منفی یا هشدارها
+۴. ارتباط بین متغیرها (مثلاً قلیون و برآیند، مطالعه و حال بهتر)
+۵. یک توصیه عملی مشخص برای هفته آینده
+
+تحلیل باید صادقانه، کاربردی و انگیزه‌بخش باشد.`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-6',
+        max_tokens:1000,
+        system:'تو یک کوچ شخصی هستی که داده‌های ردیاب روزانه سینا رو تحلیل می‌کنی. صادق، دقیق و انگیزه‌بخش باش.',
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const json=await res.json();
+    const text=json.content?.find(b=>b.type==='text')?.text||'خطا در دریافت تحلیل';
+    aout.innerHTML=`<div class="atext">${text}</div>`;
+  }catch(e){
+    aout.innerHTML=`<div style="font-size:12px;color:var(--color-text-danger)">خطا: ${e.message}</div>`;
+  }
+}
+
+async function load(){
+  const err=document.getElementById('err');err.style.display='none';
+  try{
+    const rows=await fetchData();
+    RAW=parse(rows);
+    if(!RAW.length)throw new Error('داده‌ای پیدا نشد');
+    render(RAW);
+  }catch(e){
+    err.style.display='block';
+    err.textContent='⚠ '+e.message;
+    document.getElementById('lu').textContent='خطا در بارگذاری';
+  }
+}
+
+loadPhoto();
+load();
+setInterval(load,5*60*1000);
+</script>
